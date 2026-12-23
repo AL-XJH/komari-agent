@@ -27,6 +27,7 @@ type report struct {
 
 type cpuReport struct {
 	Usage float64 `json:"usage"`
+	Steal float64 `json:"steal,omitempty"`
 }
 
 type usageReport struct {
@@ -79,7 +80,7 @@ func GenerateReport() []byte {
 	if cpuUsage <= 0.001 {
 		cpuUsage = 0.001
 	}
-	data.CPU = cpuReport{Usage: cpuUsage}
+	data.CPU = cpuReport{Usage: cpuUsage, Steal: cpu.CPUSteal}
 
 	ram := unit.Ram()
 	data.Ram = usageReport{Total: ram.Total, Used: ram.Used}
