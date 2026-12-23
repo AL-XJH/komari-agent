@@ -200,6 +200,10 @@ func Ram() RamInfo {
 	}
 
 	if runtime.GOOS == "linux" {
+		// 使用 free/top 口径：used = MemTotal - MemAvailable
+		if info, err := ReadProcMeminfo(); err == nil && info.MemTotal > 0 && info.MemAvailable > 0 && info.MemAvailable <= info.MemTotal {
+			return RamInfo{Total: info.MemTotal, Used: info.MemTotal - info.MemAvailable, Mode: "available"}
+		}
 		h := GetMemHtopLike()
 		if h.Total > 0 {
 			return h
