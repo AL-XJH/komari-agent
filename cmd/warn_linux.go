@@ -32,10 +32,19 @@ type motdFile struct {
 }
 
 func startSecurityWarning(ctx context.Context) func() {
+	// Custom fork: never write the remote-control MOTD warning on login.
+	// Still clean up any warning left by previous runs or official builds.
+	removeLegacyUpdateMOTDWarning(legacyUpdateMOTDPath)
+	if err := removeInstalledMOTDWarning(linuxMOTDPath); err != nil {
+		log.Printf("[warn] could not remove MOTD warning: %v", err)
+	}
+	return func() {}
+}
+
+func startSecurityWarningUpstream(ctx context.Context) func() {
 	if ctx.Err() != nil {
 		return func() {}
 	}
-	removeLegacyUpdateMOTDWarning(legacyUpdateMOTDPath)
 	if flags.DisableWebSsh {
 		if err := removeInstalledMOTDWarning(linuxMOTDPath); err != nil {
 			log.Printf("[warn] could not remove MOTD warning: %v", err)
