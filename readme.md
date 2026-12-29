@@ -1,5 +1,7 @@
 # komari-agent
 
+AL-XJH 定制版的分支、发行版与安装说明见 [CUSTOM.md](CUSTOM.md)。
+
 简体中文 | [English](readme.en.md)
 
 ## 配置方式

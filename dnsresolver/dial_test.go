@@ -184,8 +184,9 @@ func TestDialIPsAgainstRealListener(t *testing.T) {
 		}
 	}()
 	_, port, _ := net.SplitHostPort(ln.Addr().String())
-	// IPv6 地址不可达（文档前缀），真实 IPv4 监听应在超时前胜出。
-	conn, err := dialIPs(context.Background(), newBaseDialer().DialContext, "tcp", port, []string{"2001:db8::1", "127.0.0.1"}, 5*time.Second)
+	// Only IPv4 loopback is listening. Keep both attempts local so VPN routes
+	// for documentation prefixes cannot change the expected winner.
+	conn, err := dialIPs(context.Background(), newBaseDialer().DialContext, "tcp", port, []string{"::1", "127.0.0.1"}, 5*time.Second)
 	if err != nil {
 		t.Fatalf("dialIPs() error = %v", err)
 	}

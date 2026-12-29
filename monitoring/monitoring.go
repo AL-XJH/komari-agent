@@ -26,8 +26,8 @@ type report struct {
 }
 
 type cpuReport struct {
-	Usage float64 `json:"usage"`
-	Steal float64 `json:"steal"`
+	Usage float64  `json:"usage"`
+	Steal *float64 `json:"steal,omitempty"`
 }
 
 type usageReport struct {
