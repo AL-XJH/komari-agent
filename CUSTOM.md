@@ -8,7 +8,9 @@
 
 ## 本次发行版
 
-[1.7.10](https://github.com/AL-XJH/komari-agent/releases/tag/1.7.10)
+[2.7.10](https://github.com/AL-XJH/komari-agent/releases/tag/2.7.10)
+
+定制客户端版本号从 `2.x.x` 起编（首版 `2.7.10` 对应上游 1.7.10 代码基线），避免与上游 `1.7.x` 同号混淆；`VERSION`、Release tag 与二进制 `CurrentVersion` 保持一致。
 
 Agent 的 Linux amd64 和 arm64 二进制及 `install.sh` 位于 Release 资产中。安装参数沿用现有面板地址和节点令牌。更新仓库保持 AL-XJH/komari-agent，资产名兼容安装器和面板自动更新。
 
